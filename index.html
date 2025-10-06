@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Code to Website Converter</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      font-family: "Poppins", sans-serif;
+      text-align: center;
+      background: linear-gradient(135deg, #0d1117, #1f2937);
+      color: #ffffff;
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+    }
+    h1 {
+      font-size: 2em;
+      margin-bottom: 20px;
+      color: #00ffc3;
+      text-shadow: 0 0 10px #00ffc3;
+    }
+    input {
+      background: #111827;
+      color: #00ffc3;
+      border: 1px solid #00ffc3;
+      border-radius: 8px;
+      padding: 10px 20px;
+      font-size: 1em;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    input:hover {
+      background: #00ffc3;
+      color: #111827;
+    }
+    iframe {
+      width: 90%;
+      height: 500px;
+      border: 2px solid #00ffc3;
+      border-radius: 10px;
+      margin-top: 20px;
+      background: #fff;
+    }
+    footer {
+      margin-top: 30px;
+      font-size: 0.9em;
+      color: #aaa;
+    }
+  </style>
+</head>
+<body>
+  <h1>🚀 Code → Website Converter</h1>
+  <p>Upload your <b>.html</b> file to see it live instantly 👇</p>
+  <input type="file" id="fileInput" accept=".html,.htm,.txt" />
+  <iframe id="preview"></iframe>
+
+  <footer>Made with ❤️ for GitHub Pages</footer>
+
+  <script>
+    const input = document.getElementById('fileInput');
+    const preview = document.getElementById('preview');
+
+    input.addEventListener('change', (event) => {
+      const file = event.target.files[0];
+      if (!file) return;
+
+      if (!file.name.endsWith(".html") && !file.name.endsWith(".htm") && !file.name.endsWith(".txt")) {
+        alert("Please upload only HTML files!");
+        return;
+      }
+
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        const content = e.target.result;
+        const blob = new Blob([content], { type: 'text/html' });
+        const url = URL.createObjectURL(blob);
+        preview.src = url;
+      };
+      reader.readAsText(file);
+    });
+  </script>
+</body>
+  </html>
